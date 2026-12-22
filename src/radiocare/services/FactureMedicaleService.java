@@ -1,7 +1,5 @@
 package radiocare.services;
 
-import java.util.ArrayList;
-
 import radiocare.entities.FactureMedicale;
 import radiocare.repositories.FactureMedicaleDAO;
 
@@ -43,8 +41,9 @@ public class FactureMedicaleService {
 			throw new IllegalArgumentException("numero de facture deja existe");
 		}
 		dao.save(f);
+		
 	}
-	
+
 
 
 

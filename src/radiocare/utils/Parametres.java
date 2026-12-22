@@ -17,6 +17,10 @@ public class Parametres {
 
 	public static final List<String> statutDispo =
 			List.of("disponible","non_disponible");
+	public static final List<String> mode_paiement=
+			List.of("espece","cheque", "carte", "virement");
+	public static final List<String> status_facture=
+			List.of("Reglee","En Attente","En Retard");
 			
 
 }
