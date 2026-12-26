@@ -35,14 +35,14 @@ public class PaiementService {
 		 if(pa.getMontantRecu() <= 0) {
 			 throw new IllegalArgumentException("montant doit etre superieur a 0"); 
 		 }
-		 if(pa.getModePaiement()==null||!Parametres.mode_paiement.contains(pa.getModePaiement())) {
+		 if(pa.getModePaiement()==null||!Parametres.modePaiement.contains(pa.getModePaiement())) {
 			 throw new IllegalArgumentException("mode de paiement invalide ");   
 		 }
 		 if(pa.getReferenceTextuellePreuve()==null||pa.getReferenceTextuellePreuve().equals("")) {
 			 throw new IllegalArgumentException("reference invalide ");
 			 
 		 }
-		 
+		
 	 }
 	 
 	 public void ajouter(Paiement pa) {
@@ -78,7 +78,7 @@ public class PaiementService {
 	 
 
 	 
-	 public Paiement Facture(int numFacture) {
+	 public ArrayList Facture(int numFacture) {
 			return dao.findByFacture(numFacture);
 		}
 
@@ -96,41 +96,53 @@ public class PaiementService {
 				return;
 			}
 
-			
-			Paiement paiement = dao.findByFacture(numFacture);
-			double paye = 0;
-			if (paiement != null) {
-				if (paiement.getMontantRecu()>= f.getTauxPatient()) {
-				f.setStatutPaiement("Réglée");
-				} else {
-				f.setStatutPaiement("En Attente");
-			}
-			factureDAO.update(f);
+			ArrayList paiements = dao.findByFacture(numFacture);
+		    double paye = 0;
+		    for (int i = 0; i < paiements.size(); i++) {
+		        Paiement p = (Paiement) paiements.get(i);   // cast de type
+		        paye = paye + p.getMontantRecu();      
+		    }
+
+		    if (paye >= f.getTauxPatient()) {
+		        f.setStatutPaiement("Réglée");
+		    } else {
+		        f.setStatutPaiement("En Attente");
+		    }
+		    factureDAO.update(f);      
+
+		    PatientDAO patientDAO = new PatientDAO();
+		    Patient patient = patientDAO.findByCin(f.getIdPatient());
+		    if (patient != null) {
+		        patientDAO.update(patient);
+		    }
 
 		
-			PatientDAO patientDAO = new PatientDAO();
-			Patient patient = patientDAO.findByCin(f.getIdPatient());
-			if (patient != null) {
-				patient.setSoldeCompte(calculerReste(patient.getCIN_Matricule()));
-				patientDAO.update(patient);
-			}
-		}
 	}
-		public double calculerReste(int cin) {
-			double r = 0;
-			ArrayList facture=new FactureMedicaleDAO().findAll();
-			for (int i =0; i<facture.size();i++) {
-				FactureMedicale f =(FactureMedicale) facture.get(i);
-				if (f.getIdPatient()==cin) {
-					double paye =0;
-					Paiement p =dao.findByFacture(f.getNumFacture());
-					if (p!=null) {
-						paye=p.getMontantRecu();
-					}
-					r =r +(f.getTauxPatient()-paye);
+	public double calculerReste(int numFacture) {
+		FactureMedicale f = new FactureMedicaleDAO().findByNum(numFacture);
+		if (f == null) {
+			throw new IllegalArgumentException("facture introuvable");
+		}
+		double paye = 0;
+		ArrayList paiements = dao.findByFacture(numFacture);
+		for (int i = 0; i < paiements.size(); i++) {
+			Paiement p = (Paiement) paiements.get(i);
+			paye = paye + p.getMontantRecu();
+		}
+		// arrondi a 2 chiffres apres la virgule
+		return f.getTauxPatient() - paye;
+	}
+
+		public double calculerSolde(int cin) {
+			double solde = 0;
+			ArrayList factures = new FactureMedicaleDAO().findAll();
+			for (int i = 0; i < factures.size(); i++) {
+				FactureMedicale f = (FactureMedicale) factures.get(i);
+				if (f.getIdPatient() == cin) {
+					solde = solde + calculerReste(f.getNumFacture());
 				}
 			}
-			return r;
+			return solde;
 			
 		}
 	 

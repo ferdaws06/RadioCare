@@ -45,7 +45,7 @@ private PaiementService service=new PaiementService();
 		return service.rechercherID(id);
 	}
 	
-	public Paiement findByFacture(int numFacture) {
+	public ArrayList findByFacture(int numFacture) {
 		return service.Facture(numFacture);
 	}
 	

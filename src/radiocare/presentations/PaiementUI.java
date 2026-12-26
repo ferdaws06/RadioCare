@@ -155,7 +155,7 @@ public class PaiementUI {
 		 System.out.println("numero du facture à rechercher : ");
 		 int numFacture=sc.nextInt();
 		 sc.nextLine();
-		 afficherPaiement(controller.findByFacture(numFacture));
+		 afficherListe(controller.findByFacture(numFacture));
 		}
 	
 
@@ -174,7 +174,7 @@ public class PaiementUI {
 	     System.out.println("Montant recu : "+pa.getMontantRecu());
 	     System.out.println("Reference textuelle preuve : "+pa.getReferenceTextuellePreuve());
 	    
-	     System.out.println("=================================");
+	     System.out.println("==================================");
 	
 }
 }
