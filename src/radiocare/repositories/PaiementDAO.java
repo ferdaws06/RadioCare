@@ -13,16 +13,22 @@ import com.google.gson.GsonBuilder;
 
 import radiocare.entities.Paiement;
 
+import java.time.LocalDate;
+import radiocare.utils.LocalDateAdapter;
+
 public class PaiementDAO {
 	private static final String  fichier ="patients.json";
-	private Gson gson =new GsonBuilder().setPrettyPrinting().create();
-	                                     // fichier bien lisible 
-	private ArrayList liste=new ArrayList();
-	
-	
+	private Gson gson = new GsonBuilder()
+	        .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+	        .setPrettyPrinting().create();
+	private  static ArrayList liste=new ArrayList();
+	private static boolean dejaCharge = false;
 	public PaiementDAO() {
-		charger();	//lors du la construction d'un patient on charge tout les donnes dans la liste  							
-	 }
+		if (!dejaCharge) {
+			charger();	//lors du la construction d'un patient on charge tout les donnes dans la liste  							
+			dejaCharge = true;
+		}
+	}
 	
 	private void charger() {
 		File f =new File(fichier);
@@ -81,41 +87,39 @@ public class PaiementDAO {
 		return liste;
 	}
 		
-	public void update(Paiement Pa) {
+	public void update(Paiement nov) {
 		for(int i=0;i<liste.size();i++) {
-			Paiement pa=(Paiement) liste.get(i);
-			if(pa.getIdPaiement()==Pa.getIdPaiement()) {
-				liste.set(i, pa);
-				sauvgarder();
+			Paiement anc=(Paiement) liste.get(i);
+			if(anc.getIdPaiement()==nov.getIdPaiement()) {
+				liste.set(i, nov);
 				
 			}
 			
-		}	
+		}
+		sauvgarder();
 	}
 	
 	
 	public void delete(int id) {
-		for(int i=0;i<liste.size();i++) {
-			Paiement pa=(Paiement) liste.get(i);
-			if(pa.getIdPaiement()==id) {
-				liste.remove(i);
+		Paiement pa = findById(id);
+		if(pa.getIdPaiement()==id) {
+				liste.remove(pa);
 				sauvgarder();
 				
 	        }
 		
-		}
+		
 	}
 
-	public Paiement findByFacture(int numFacture) {
+	public ArrayList findByFacture(int numFacture) {
+		ArrayList resultat = new ArrayList(); //une facture peut avoir plusieurs paiements
 		for(int i=0;i<liste.size();i++) {
 			Paiement pa=(Paiement) liste.get(i);
 			if(pa.getNumFacture()==numFacture) {
-				return pa;
+				resultat.add(pa);
 			}
 		}
-		return null;
+		return resultat;
 	}
 	
-
-
 }

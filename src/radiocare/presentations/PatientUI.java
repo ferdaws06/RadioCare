@@ -96,13 +96,7 @@ public class PatientUI {
 		String ancienEmail = p.getEmail();
 		int ancienneAss = p.getNumAssurance();
 		 
-		 System.out.println(" nouveau CIN du patient ");
-		 int CIN_Matricule=sc.nextInt();
-		 sc.nextLine();
-		 if(CIN_Matricule != 0) {
-			 p.setCIN_Matricule(CIN_Matricule);
-		 }
-		 
+		
 		 System.out.println("Nouveau nom : ");
 		 String nom=sc.nextLine();
 		 if (!nom.equals("")) {
@@ -115,7 +109,7 @@ public class PatientUI {
 			 p.setPrenom(prenom);
 		 }
 		 
-		 System.out.println("Nouvelle date de naissance : ");
+		 System.out.println("Nouvelle date de naissance expl : 2026-12-22 ");
 		 String texteDate = sc.nextLine();
 		 LocalDate DateNaissance = LocalDate.parse(texteDate, format);   // pour changer le texte de type string en local date 
 		 if (DateNaissance != null) {
@@ -161,7 +155,7 @@ public class PatientUI {
 		  if (p==null) {
 			  System.out.println("le patient avec ce cin n'existe pas");
 		  }
-		  else {controller.supprimer(p);}
+		  else {System.out.println(controller.supprimer(p));}
 	  }
 	  private void afficherListe(ArrayList liste) {
 		    if (liste.isEmpty()) {
@@ -225,19 +219,8 @@ public class PatientUI {
 	     }
 	     System.out.println("=================================");
 	 }
-		 
-		 
-		 
-		
-		 
-		 
-		 
-		 
-		 
-		 
+	 
 		 
 		 
 	
-
-
 }

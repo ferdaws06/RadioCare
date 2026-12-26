@@ -18,7 +18,10 @@ public class PaiementService {
 	 
 	 
 	 public void valider(Paiement pa) {
-		 if(pa.getIdPaiement()<=0|| pa.getIdPaiement() >99999999) {
+		 if(pa==null) {
+			 throw new IllegalArgumentException("paiment non valide"); 
+		 }
+		 if(pa.getIdPaiement()<=0) {
 			 throw new IllegalArgumentException("id non valide");
 			 
 		 }

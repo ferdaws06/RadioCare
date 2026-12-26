@@ -83,7 +83,7 @@ public class FactureMedicaleDAO  {
 		for(int i=0;i<liste.size();i++) {
 			FactureMedicale Facture=(FactureMedicale) liste.get(i);
 			if(facture.getNumFacture()==Facture.getNumFacture()) {
-				liste.set(i, Facture);
+				liste.set(i, facture);
 				sauvgarder();
 				
 			}

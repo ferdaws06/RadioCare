@@ -12,6 +12,9 @@ public class PatientService  {
 	 
 	
 	 public void valider(Patient p) {
+		 if(p==null) {
+			 throw new IllegalArgumentException("patient non valide");
+		 }
 		 if(p.getCIN_Matricule()<=0|| p.getCIN_Matricule() >99999999) {
 			 throw new IllegalArgumentException("CIN non valide");
 			 

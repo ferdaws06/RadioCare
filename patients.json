@@ -1,0 +1,17 @@
+[
+  {
+    "CIN_Matricule": 11481035,
+    "DateNaissance": {
+      "year": 2006,
+      "month": 12,
+      "day": 18
+    },
+    "Téléphone": 28866207,
+    "Email": "ferdawssaidani@gmail.com",
+    "NumAssurance": 5,
+    "SoldeCompte": 0.0,
+    "HistoriqueExamensIDs": [],
+    "nom": "Saidani",
+    "prenom": "Ferdaws"
+  }
+]
