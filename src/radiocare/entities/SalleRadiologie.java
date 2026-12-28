@@ -4,13 +4,13 @@ public class SalleRadiologie extends Ressource {
 	private String nom;
 	private int numeroEtage;
 	private String typeSalle;
-	private String equipementAttributID;
+	private int equipementAttributID;
 	private String normeBlindagePlomb;
 	private boolean statutDispo;
 	
 	public SalleRadiologie() {};
 	
-	public SalleRadiologie(int id, String nom, int numeroEtage, String typeSalle, String equipementAttributID,
+	public SalleRadiologie(int id, String nom, int numeroEtage, String typeSalle, int equipementAttributID,
 			String normeBlindagePlomb, boolean statutDispo) {
 		super(id);
 		this.nom = nom;
@@ -50,10 +50,10 @@ public class SalleRadiologie extends Ressource {
 	public void setTypeSalle(String typeSalle) {
 		this.typeSalle = typeSalle;
 	}
-	public String getEquipementAttributID() {
+	public int getEquipementAttributID() {
 		return equipementAttributID;
 	}
-	public void setEquipementAttributID(String equipementAttributID) {
+	public void setEquipementAttributID(int equipementAttributID) {
 		this.equipementAttributID = equipementAttributID;
 	}
 	public boolean isStatutDispo() {
