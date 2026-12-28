@@ -26,7 +26,7 @@ public class SalleRadiologieController {
 	public String modifier(SalleRadiologie s) {
 		try {
 			service.modifier(s);
-			return "paiement modifie";
+			return "salle modifie";
 		}catch(IllegalArgumentException e) {
 			return "erreur:"+e.getMessage();
 		}
@@ -36,7 +36,7 @@ public class SalleRadiologieController {
 	public String supprimer(SalleRadiologie s) {
 		try {
 			service.supprimer(s.getId());
-			return "paiement supperime";
+			return "salle supperime";
 		}catch(IllegalArgumentException e) {
 			return "erreur:"+e.getMessage();
 		}

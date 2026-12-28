@@ -12,12 +12,11 @@ import java.util.ArrayList;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import radiocare.entities.Paiement;
 import radiocare.entities.SalleRadiologie;
 import radiocare.utils.LocalDateAdapter;
 
 public class SalleRadiologieDAO {
-	private static final String  fichier ="sallesRadiologies  .json";
+	private static final String  fichier ="sallesRadiologies.json";
 	private Gson gson =new GsonBuilder()
 			.registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
 			.setPrettyPrinting().create();

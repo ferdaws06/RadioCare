@@ -133,17 +133,18 @@ public class PaiementUI {
 	  }
 	  private void afficherListe(ArrayList liste) {
 		    if (liste.isEmpty()) {
-		        System.out.println("Aucun patient trouvé.");
+		        System.out.println("Aucun paiement trouvé.");
 		    } else {
 		        for (int i = 0; i < liste.size(); i++) {
 		            Paiement pa = (Paiement) liste.get(i);   // cast : la liste n'est pas typée
-		            System.out.println(pa);                // appelle toString() de Patient
+		            System.out.println(pa);                // appelle toString() de Paiement
 		        }
 		    }
 		}
 	  private void rechercherId() {
 			System.out.print("ID du paiement : ");
-			int id = Integer.parseInt(sc.nextLine());
+			int id = sc.nextInt();
+			sc.nextLine();
 			Paiement pa = controller.rechercherID(id);
 			if (pa == null) {
 				System.out.println("ce paiement n'existe pas");

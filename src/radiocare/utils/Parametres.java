@@ -29,7 +29,8 @@ public class Parametres {
 			List.of("normal", "anomalie", "urgent");
 
 	public static final double tva = 0.19;
-	public static final double heureAlerteMaintenance = 10; 
+	public static final double heureAlerteMaintenance = 30; 
 	public static final double soldeMaximum = 500;           // conflit 5
-	public static final int joursAvantRetard = 30;          // facture en retard apres 30 jours
+	public static final int joursAvantRetard = 30;  // facture en retard apres 30 jours
+    public static final int numeroEtage=5; 
 }

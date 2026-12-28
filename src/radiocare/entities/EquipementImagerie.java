@@ -6,20 +6,47 @@ public class EquipementImagerie extends Ressource{
 	private int heuresCumulees;
 	private int heuresRestantesMaintenance;
 	private String statut;
+	private double coutMaintenance;
+	private String justificatif;
 	
-	
-	
-	public EquipementImagerie() {};
-	
-	public EquipementImagerie(int id, String type, String marque, int heuresCumulees, int heuresRestantesMaintenance,
-			String statut) {
-		super(id);
+
+	public EquipementImagerie(String type, String marque, int heuresCumulees, int heuresRestantesMaintenance,
+			String statut, double coutMaintenance, String justificatif) {
+		super();
 		this.type = type;
 		this.marque = marque;
 		this.heuresCumulees = heuresCumulees;
 		this.heuresRestantesMaintenance = heuresRestantesMaintenance;
 		this.statut = statut;
+		this.coutMaintenance = coutMaintenance;
+		this.justificatif = justificatif;
 	}
+	
+
+
+
+	public String getJustificatif() {
+		return justificatif;
+	}
+
+
+
+	public void setJustificatif(String justificatif) {
+		this.justificatif = justificatif;
+	}
+
+
+
+	public double getCoutMaintenance() {
+		return coutMaintenance;
+	}
+
+
+	public void setCoutMaintenance(double coutMaintenance) {
+		this.coutMaintenance = coutMaintenance;
+	}
+
+
 	public String getType() {
 		return type;
 	}

@@ -25,6 +25,9 @@ public class SalleRadiologieService {
 		 if(s.getNom()==null || s.getNom().equals("")) {
 			 throw new IllegalArgumentException("nom du salle non valide");
 		 }
+		 if (s.getNumeroEtage() >Parametres.numeroEtage) {
+			 throw new IllegalArgumentException("numero d'etage non valide");
+		 }
 		 if (!Parametres.Types_salle.contains(s.getTypeSalle())) {
 			 throw new IllegalArgumentException("type de salle est non valide");
 		 }
