@@ -102,7 +102,7 @@ public class PaiementDAO {
 	
 	public void delete(int id) {
 		Paiement pa = findById(id);
-		if(pa.getIdPaiement()==id) {
+		if(pa!=null) {
 				liste.remove(pa);
 				sauvgarder();
 				

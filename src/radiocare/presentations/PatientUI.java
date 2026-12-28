@@ -74,7 +74,7 @@ public class PatientUI {
 		 int NumAssurance=sc.nextInt();
 		 sc.nextLine();
 		 
-		 System.out.println(controller.ajouter(nom, prenom, cIN_Matricule, DateNaissance, Téléphone, Email, NumAssurance));
+		 System.out.println(controller.ajouter(new Patient(nom, prenom, cIN_Matricule, DateNaissance, Téléphone, Email, NumAssurance, NumAssurance)));
 	 }
 	 
 	 private void modifier() {
@@ -155,7 +155,7 @@ public class PatientUI {
 		  if (p==null) {
 			  System.out.println("le patient avec ce cin n'existe pas");
 		  }
-		  else {System.out.println(controller.supprimer(p));}
+		  else {System.out.println(controller.supprimer(p.getCIN_Matricule()));}
 	  }
 	  private void afficherListe(ArrayList liste) {
 		    if (liste.isEmpty()) {
@@ -170,12 +170,12 @@ public class PatientUI {
 	 private void rechercherParNom() {
 		 System.out.println("nom du patient à rechercher : ");
 		 String nom =sc.nextLine();
-		 afficherListe(controller.rechercherNom(nom));
+		 afficherListe(controller.rechercheNom(nom));
 		}
 	 private void rechercherParPrenom() {
 		 System.out.println("prenom du patient à rechercher : ");
 		 String prenom=sc.nextLine();
-		 afficherListe(controller.rechercherPrenom(prenom));
+		 afficherListe(controller.recherchePrenom(prenom));
 		}
 	 private void afficherFiche() {
 		

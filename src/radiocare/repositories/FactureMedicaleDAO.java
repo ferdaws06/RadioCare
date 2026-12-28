@@ -6,6 +6,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import com.google.gson.Gson;
@@ -13,16 +14,22 @@ import com.google.gson.GsonBuilder;
 
 import radiocare.entities.FactureMedicale;
 import radiocare.entities.Patient;
+import radiocare.utils.LocalDateAdapter;
 
 public class FactureMedicaleDAO  {
 	private static final String  fichier ="factures.json";
-	private Gson gson =new GsonBuilder().setPrettyPrinting().create();
+	private Gson gson =new GsonBuilder()
+			.registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+			.setPrettyPrinting().create();
 	                                     // fichier bien lisible 
-	private ArrayList liste=new ArrayList();
-	
+	private static  ArrayList liste=new ArrayList();
+	private static boolean dejaCharge = false;
 	
 	public FactureMedicaleDAO() {
-		charger();	//lors du la construction d'un patient on charge tout les donnes dans la liste  							
+		if (!dejaCharge) {
+		charger();	//lors du la construction d'un patient on charge tout les donnes dans la liste
+		dejaCharge = true;
+		}
 	 }
 	
 	private void charger() {
@@ -79,31 +86,37 @@ public class FactureMedicaleDAO  {
 		return liste;
 	}
 		
-	public void update(FactureMedicale facture) {
+	public void update(FactureMedicale nov) {
 		for(int i=0;i<liste.size();i++) {
-			FactureMedicale Facture=(FactureMedicale) liste.get(i);
-			if(facture.getNumFacture()==Facture.getNumFacture()) {
-				liste.set(i, facture);
-				sauvgarder();
+			FactureMedicale anc=(FactureMedicale) liste.get(i);
+			if(nov.getNumFacture()==anc.getNumFacture()) {
+				liste.set(i, nov);
 				
 			}
 			
-		}	
+		}
+		sauvgarder();
 	}
 	
 	
 	public void delete(int num) {
-		for(int i=0;i<liste.size();i++) {
-			FactureMedicale facture=(FactureMedicale) liste.get(i);
-			if(facture.getNumFacture()==num) {
-				liste.remove(i);
-				sauvgarder();
-				
+		FactureMedicale f = findByNum(num);
+		if(f!=null) {
+				liste.remove(f);
+				sauvgarder();	
 	        }
-		
-		}
 	}
 	
+	public int prochainNum() {
+		int max = 0;
+		for (int i = 0; i < liste.size(); i++) {
+			FactureMedicale f = (FactureMedicale) liste.get(i);
+			if (f.getNumFacture() > max) {
+				max = f.getNumFacture();
+			}
+		}
+		return max + 1;
+	}
 	
 	
 }
