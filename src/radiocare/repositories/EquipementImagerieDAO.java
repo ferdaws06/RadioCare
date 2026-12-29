@@ -22,7 +22,7 @@ public class EquipementImagerieDAO {
 	private Gson gson =new GsonBuilder()
 			.registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
 			.setPrettyPrinting().create();
-	          // fichier bien lisible 
+	          // fichier bien lisible
 	
 	private  static ArrayList liste=new ArrayList();
 	              //tous les EquipementsImagerieeDAO partagent la meme liste
