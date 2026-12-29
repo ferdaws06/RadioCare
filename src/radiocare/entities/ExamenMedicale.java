@@ -58,6 +58,13 @@ public class ExamenMedicale {
 	public void setTarifHT(double tarifHT) {
 		TarifHT = tarifHT;
 	}
+
+	@Override
+	public String toString() {
+		return "ExamenMedicale [ID_Examen=" + ID_Examen + ", CodeActe=" + CodeActe + ", Libelle=" + Libelle
+				+ ", DureeEstimeeMinutes=" + DureeEstimeeMinutes + ", TarifHT=" + TarifHT + "]";
+	}
+	
 	
 	
 }

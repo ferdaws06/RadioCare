@@ -28,7 +28,8 @@ public class PatientUI {
 	            System.out.println("0. Retour");
 	            System.out.print("Choix : ");
 	            try {
-	            choix = Integer.parseInt(sc.nextLine());
+	            choix = sc.nextInt();
+	            sc.nextLine();
 
 	            if (choix == 1) ajouter();
 	            else if (choix == 2) modifier();

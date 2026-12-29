@@ -62,5 +62,13 @@ public class SalleRadiologie extends Ressource {
 	public void setStatutDispo(boolean statutDispo) {
 		this.statutDispo = statutDispo;
 	}
+
+	@Override
+	public String toString() {
+		return "SalleRadiologie [nom=" + nom + ", numeroEtage=" + numeroEtage + ", typeSalle=" + typeSalle
+				+ ", equipementAttributID=" + equipementAttributID + ", normeBlindagePlomb=" + normeBlindagePlomb
+				+ ", statutDispo=" + statutDispo + "]";
+	}
+	
 	
 }

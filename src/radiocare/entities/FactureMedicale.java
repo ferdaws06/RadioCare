@@ -94,6 +94,14 @@ public class FactureMedicale {
 		this.dateFacture = dateFacture;
 	}
 
+	@Override
+	public String toString() {
+		return "FactureMedicale [numFacture=" + numFacture + ", idPatient=" + idPatient + ", idRdv=" + idRdv
+				+ ", montantHT=" + montantHT + ", tauxTva=" + tauxTva + ", tauxTTC=" + tauxTTC + ", partAssurance="
+				+ partAssurance + ", tauxPatient=" + tauxPatient + ", statutPaiement=" + statutPaiement
+				+ ", dateFacture=" + dateFacture + "]";
+	}
+
 	
 	
 	

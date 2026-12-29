@@ -24,6 +24,10 @@ public class Personnel extends Personne {
 		ID = iD;
 		CIN = cIN;
 	}
+	@Override
+	public String toString() {
+		return "Personnel [ID=" + ID + ", CIN=" + CIN + "]";
+	}
 	
 
 }

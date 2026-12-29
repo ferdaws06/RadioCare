@@ -35,6 +35,12 @@ public class MedecinRadiologue extends Personnel{
 	public void setDispoPlanning(List<String> dispoPlanning) {
 		DispoPlanning = dispoPlanning;
 	}
+
+	@Override
+	public String toString() {
+		return "MedecinRadiologue [Spécialité=" + Spécialité + ", TarifPourcentageActe=" + TarifPourcentageActe
+				+ ", DispoPlanning=" + DispoPlanning + "]";
+	}
 	
 
 	

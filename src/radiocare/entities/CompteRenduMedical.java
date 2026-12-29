@@ -75,6 +75,14 @@ public class CompteRenduMedical {
 	public void setCodeResultat(CodeRes codeResultat) {
 		CodeResultat = codeResultat;
 	}
+
+	@Override
+	public String toString() {
+		return "CompteRenduMedical [ID_CompteRendu=" + ID_CompteRendu + ", ID_Rdv=" + ID_Rdv + ", Date=" + Date
+				+ ", RefOrdonnanceTextuelle=" + RefOrdonnanceTextuelle + ", TranscriptionDiagnosticTextuel="
+				+ TranscriptionDiagnosticTextuel + ", CodeResultat=" + CodeResultat + "]";
+	}
+	
 	
 	
 
