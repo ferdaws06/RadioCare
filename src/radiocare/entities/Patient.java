@@ -12,6 +12,7 @@ public class Patient extends Personne {
 	private int Téléphone;
 	private String Email;
 	private int NumAssurance;
+	private double tauxAssurance;
 	private double SoldeCompte;
 	private int[] HistoriqueExamensIDs;  // un nov patient avoir historique vide au lieu de null par defaut 
 	public int getCIN_Matricule() {
@@ -57,16 +58,24 @@ public class Patient extends Personne {
 		HistoriqueExamensIDs = historiqueExamensIDs;
 	}
 	
+	
+	public double getTauxAssurance() {
+		return tauxAssurance;
+	}
+	public void setGetTauxAssurance(double tauxAssurance) {
+		this.tauxAssurance = tauxAssurance;
+	}
 	public Patient() {}; // pour la fichier json
 	
 	public Patient(String nom, String prenom, int CIN_Matricule, LocalDate DateNaissance, int Téléphone,
-			String Email, int NumAssurance) {
+			String Email, int NumAssurance,double tauxAssurance) {
 		super(nom, prenom);
 		this.CIN_Matricule = CIN_Matricule;
 		this.DateNaissance = DateNaissance;
 		this.Téléphone = Téléphone;
 		this.Email = Email;
 		this.NumAssurance = NumAssurance;
+		this.tauxAssurance=tauxAssurance;
 		SoldeCompte = 0;
 		HistoriqueExamensIDs =new int[0];
 	}
@@ -87,9 +96,7 @@ public class Patient extends Personne {
 	    nouveau[nouveau.length - 1] = idExamen;
 	    HistoriqueExamensIDs = nouveau;
 	}
-
-
-
+	
 	
 
 }

@@ -1,5 +1,7 @@
 package radiocare.entities;
 
+import java.time.LocalDate;
+
 public class FactureMedicale {
 	private int numFacture;
 	private int idPatient;
@@ -10,12 +12,13 @@ public class FactureMedicale {
 	private double partAssurance;
 	private double tauxPatient;
 	private String statutPaiement;
+	private LocalDate dateFacture;
 	
 	
 	public FactureMedicale() {};
 	
 	public FactureMedicale(int numFacture, int idPatient, int idRdv, double montantHT, double tauxTva,
-			double tauxTTC, double partAssurance, double tauxPatient, String statutPaiement) {
+			double tauxTTC, double partAssurance, double tauxPatient, String statutPaiement,LocalDate dateFacture) {
 		super();
 		this.numFacture = numFacture;
 		this.idPatient = idPatient;
@@ -26,6 +29,7 @@ public class FactureMedicale {
 		this.partAssurance = partAssurance;
 		this.tauxPatient = tauxPatient;
 		this.statutPaiement = statutPaiement;
+		this.dateFacture=dateFacture;
 	}
 	public int getNumFacture() {
 		return numFacture;
@@ -81,6 +85,24 @@ public class FactureMedicale {
 	public void setStatutPaiement(String statutPaiement) {
 		this.statutPaiement = statutPaiement;
 	}
+
+	public LocalDate getDateFacture() {
+		return dateFacture;
+	}
+
+	public void setDateFacture(LocalDate dateFacture) {
+		this.dateFacture = dateFacture;
+	}
+
+	@Override
+	public String toString() {
+		return "FactureMedicale [numFacture=" + numFacture + ", idPatient=" + idPatient + ", idRdv=" + idRdv
+				+ ", montantHT=" + montantHT + ", tauxTva=" + tauxTva + ", tauxTTC=" + tauxTTC + ", partAssurance="
+				+ partAssurance + ", tauxPatient=" + tauxPatient + ", statutPaiement=" + statutPaiement
+				+ ", dateFacture=" + dateFacture + "]";
+	}
+
+	
 	
 	
 	

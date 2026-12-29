@@ -1,67 +1,58 @@
 package radiocare.controllers;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 import radiocare.entities.Patient;
+import radiocare.exceptions.MetierException;
 import radiocare.services.PatientService;
 
 public class PatientController {
-	
-	private PatientService service=new PatientService();
-	
-	public String ajouter(String nom, String prenom, int cIN_Matricule, LocalDate dateNaissance, int téléphone,
-			String email, int numAssurance) {
+	private PatientService service = new PatientService();
+
+	public String ajouter(Patient p) {
 		try {
-			service.ajouter(new Patient(nom,prenom,cIN_Matricule,dateNaissance,téléphone,email,numAssurance));
-			return "patient ajoute";
-		}catch(IllegalArgumentException e) {
-			return "erreur:"+e.getMessage();
+			service.ajouter(p);
+			return "ajout : patient";
+		} catch (MetierException ex) {
+			return "erreur:" + ex.getMessage();
 		}
-		
 	}
-	
-	
+
 	public String modifier(Patient p) {
 		try {
 			service.modifier(p);
-			return "patient modifie";
-		}catch(IllegalArgumentException e) {
-			return "erreur:"+e.getMessage();
+			return "modification : patient";
+		} catch (MetierException ex) {
+			return "erreur:" + ex.getMessage();
 		}
-
 	}
-	
-	public String supprimer(Patient p) {
+
+	public String supprimer(int cin) {
 		try {
-			service.supprimer(p);
-			return "patient supperime";
-		}catch(IllegalArgumentException e) {
-			return "erreur:"+e.getMessage();
+			service.supprimer(cin);
+			return "suppression : patient";
+		} catch (MetierException ex) {
+			return "erreur:" + ex.getMessage();
 		}
-
 	}
-	
+
 	public Patient rechercherCIN(int cin) {
 		return service.rechercherCIN(cin);
 	}
-	
-	public ArrayList rechercherNom(String nom) {
-		return service.rechercheNom(nom);
-	}
-	
-	public ArrayList rechercherPrenom(String prenom) {
-		return service.recherchePrenom(prenom);
-	}
-	
+
 	public ArrayList listerTous() {
 		return service.listerTous();
 	}
-	
 
-	
-	
-	
-	
-	
+	public ArrayList rechercheNom(String texte) {
+		return service.rechercheNom(texte);
+	}
+
+	public ArrayList recherchePrenom(String texte) {
+		return service.recherchePrenom(texte);
+	}
+
+	public ArrayList bilan(int cin) {
+		return service.bilan(cin);
+	}
 }

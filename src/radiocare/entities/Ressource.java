@@ -18,6 +18,12 @@ public abstract class Ressource {
 	public void setId(int id) {
 		this.id = id;
 	}
+
+	@Override
+	public String toString() {
+		return "Ressource [id=" + id + "]";
+	}
+	
 	
 
 }

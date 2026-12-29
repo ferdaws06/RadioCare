@@ -7,14 +7,45 @@ import radiocare.exceptions.MetierException;
 import radiocare.services.ExamenMedicalService;
 
 public class ExamenMedicalController {
-	private ExamenMedicalService service = new ExamenMedicalService(); 
+	private ExamenMedicalService service = new ExamenMedicalService();
 	
-	public void ajouter(ExamenMedicale examen) throws MetierException{ service.ajouter(examen);}
-	public void update(ExamenMedicale examen) throws MetierException { service.update(examen); }
-	public void delete(int id) throws MetierException { service.delete(id); }
-	public ExamenMedicale chercher(int id) throws MetierException { return service.chercher(id); }
-	public ArrayList lister() { return service.listertous(); }
-	
+	public String ajouter(ExamenMedicale exam) {
+		try {
+			service.ajouter(exam);
+			return "examen ajoute";
+		} catch (MetierException e) {
+			return "erreur:" + e.getMessage();
+		}
+	}
+
+	public String modifier(ExamenMedicale exam) {
+		try {
+			service.update(exam);
+			return "modification : examen";
+		} catch (MetierException e) {
+			return "erreur:" + e.getMessage();
+		}
+	}
+
+	public String supprimer(int id) {
+		try {
+			service.delete(id);
+			return "suppression : examen";
+		} catch (MetierException e) {
+			return "erreur:" + e.getMessage();
+		}
+	}
+
+	public ExamenMedicale rechercherID(int id) {
+		return service.chercher(id);
+	}
+
+	public ArrayList listerTous() {
+		return service.listertous();
+	}
+}
+
 	
 
-}
+
+

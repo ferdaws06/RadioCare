@@ -1,16 +1,24 @@
 package radiocare.entities;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ManipulateurRadio extends Personnel{
 	private String Habilitations;    
 	private double TarifHoraire;
 	private String StatutDispo;
+	private ArrayList gardes = new ArrayList();
 	
-	public ManipulateurRadio(String nom, String prenom, int iD, int cIN, String habilitations, double tarifHoraire,
-			String statutDispo) {
-		super(nom, prenom, iD, cIN);
+					//exple ["2026-12-15;8","2026-10-15;10]
+		
+	
+
+	public ManipulateurRadio(String habilitations, double tarifHoraire, String statutDispo, ArrayList gardes) {
+		super();
 		Habilitations = habilitations;
 		TarifHoraire = tarifHoraire;
 		StatutDispo = statutDispo;
+		this.gardes = gardes;
 	}
 
 	public ManipulateurRadio() {};
@@ -38,6 +46,25 @@ public class ManipulateurRadio extends Personnel{
 	public void setStatutDispo(String statutDispo) {
 		StatutDispo = statutDispo;
 	}
+	
+	
+
+	public ArrayList getGardes() {
+		return gardes;
+	}
+
+	public void setGardes(ArrayList gardes) {
+		this.gardes = gardes;
+	}
+
+	@Override
+	public String toString() {
+		return "ManipulateurRadio [Habilitations=" + Habilitations + ", TarifHoraire=" + TarifHoraire + ", StatutDispo="
+				+ StatutDispo + ", gardes=" + gardes + "]";
+	}
+
+	
+
 	
 	
 	

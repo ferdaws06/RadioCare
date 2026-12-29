@@ -58,6 +58,14 @@ public class Paiement {
 	public void setReferenceTextuellePreuve(String referenceTextuellePreuve) {
 		this.referenceTextuellePreuve = referenceTextuellePreuve;
 	}
+
+	@Override
+	public String toString() {
+		return "Paiement [idPaiement=" + idPaiement + ", numFacture=" + numFacture + ", datePaiement=" + datePaiement
+				+ ", montantRecu=" + montantRecu + ", modePaiement=" + modePaiement + ", referenceTextuellePreuve="
+				+ referenceTextuellePreuve + "]";
+	}
+	
 	
 	
 

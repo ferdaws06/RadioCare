@@ -92,6 +92,13 @@ public class RendezVous {
 	public void setStatus(String status) {
 		this.status = status;
 	}
+
+	@Override
+	public String toString() {
+		return "RendezVous [idRdv=" + idRdv + ", date=" + date + ", heureDebut=" + heureDebut + ", dureeMinutes="
+				+ dureeMinutes + ", idPatient=" + idPatient + ", idMedecin=" + idMedecin + ", idManip=" + idManip
+				+ ", idSalle=" + idSalle + ", idExamen=" + idExamen + ", status=" + status + "]";
+	}
 	
 	
 

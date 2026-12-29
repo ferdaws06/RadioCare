@@ -77,6 +77,12 @@ public class EquipementImagerie extends Ressource{
 	public void setStatut(String statut) {
 		this.statut = statut;
 	}
+
+	@Override
+	public String toString() {
+		return "EquipementImagerie [type=" + type + ", marque=" + marque + ", heuresCumulees=" + heuresCumulees
+				+ ", heuresRestantesMaintenance=" + heuresRestantesMaintenance + ", statut=" + statut + "]";
+	}
 	
 	
 

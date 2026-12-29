@@ -8,6 +8,7 @@ import radiocare.entities.RendezVous;
 import radiocare.exceptions.MetierException;
 import radiocare.repositories.ExamenMedicalDAO;
 import radiocare.repositories.RendezVousDAO;
+import radiocare.utils.Parametres;
 
 public class ExamenMedicalService {
 	private ExamenMedicalDAO dao=new ExamenMedicalDAO();
@@ -25,6 +26,7 @@ public class ExamenMedicalService {
 	                                                   //supprimer les espace de la chaine 
 		 throw new IllegalArgumentException("libelle non valide!");
 		}
+		
 		if(exam.getDureeEstimeeMinutes()<=0) {
 			throw new IllegalArgumentException("duree non valide");
 		}
@@ -34,10 +36,10 @@ public class ExamenMedicalService {
    }
 	
 	public void ajouter(ExamenMedicale exam){
+		valider(exam);
 		if(dao.findbyID(exam.getID_Examen())!=null) {
 			throw new IllegalArgumentException("id existe deja");
 		}
-		valider(exam);
 		dao.save(exam);
 	
 	}
@@ -64,7 +66,7 @@ public class ExamenMedicalService {
 	
 	public void delete(int id) {
 		chercher(id);
-		ArrayList<RendezVous> listeRendezVous=new RendezVousDAO().findAll();
+		ArrayList <RendezVous> listeRendezVous=new RendezVousDAO().findAll();
 		for(int i=0;i<listeRendezVous.size();i++) {
 			if(listeRendezVous.get(i).getIdExamen()==id) {
 				throw new MetierException("examen utilise par un rendez-vous!");
