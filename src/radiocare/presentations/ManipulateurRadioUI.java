@@ -1,5 +1,7 @@
 package radiocare.presentations;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -21,6 +23,8 @@ public class ManipulateurRadioUI {
 			System.out.println("3. Supprimer");
 			System.out.println("4. Rechercher par ID");
 			System.out.println("5. Lister tous");
+			System.out.println("6. Ajouter une garde");
+            System.out.println("7. Calculer le salaire");
 			System.out.println("0. Retour");
 			System.out.print("Choix : ");
 			try {
@@ -32,6 +36,8 @@ public class ManipulateurRadioUI {
 				else if (choix == 3) supprimer();
 				else if (choix == 4) rechercherId();
 				else if (choix == 5) lister();
+				else if (choix == 6) ajouterGarde();
+	            else if (choix == 7) calculerSalaire();
 			} catch (InputMismatchException e) {
 				System.out.println("Erreur : il faut saisir un nombre.");
 				sc.nextLine(); // vider la mauvaise saisie
@@ -110,6 +116,8 @@ public class ManipulateurRadioUI {
 		if (statut.equals("")) statut = ancien.getStatutDispo();
 
 		System.out.println(controller.modifier(new ManipulateurRadio(nom, prenom, id, cin, habilitations, tarif, statut)));
+		
+		
 	}
 
 	private void supprimer() {
@@ -144,6 +152,37 @@ public class ManipulateurRadioUI {
 			}
 		}
 	}
+	
+	
+	 private void ajouterGarde() {
+	        System.out.print("ID du manipulateur : ");
+			int id = sc.nextInt();
+			sc.nextLine();
+	        System.out.print("Date  exple 2026-12-18 : ");
+	        String texte = sc.nextLine();
+	        try {
+	            LocalDate date = LocalDate.parse(texte);
+	            System.out.print("Nombre d'heures : ");
+	            double heures = sc.nextDouble();
+	            sc.nextLine();
+	            System.out.println(controller.ajouterGarde(id, date, heures));
+	        } catch (DateTimeParseException e) {
+	            System.out.println("Erreur : date non valide.");
+	        }
+	    }
+
+	    private void calculerSalaire() {
+	    	System.out.print("ID du manipulateur : ");
+			int id = sc.nextInt();
+			sc.nextLine();
+	        if (controller.rechercherID(id) == null) {
+	            System.out.println("Ce manipulateur n'existe pas");
+	            return;
+	        }
+	        System.out.print("Mois exple 2026-12 :");
+	        String mois = sc.nextLine();
+	        System.out.println("Salaire : " + controller.calculerSalaire(id, mois));
+	    }
 
 	public void afficherManipulateur(ManipulateurRadio m) {
 		System.out.println("=============Affichage Manipulateur==========");
@@ -154,6 +193,7 @@ public class ManipulateurRadioUI {
 		System.out.println("Habilitations : " + m.getHabilitations());
 		System.out.println("Tarif horaire : " + m.getTarifHoraire());
 		System.out.println("Disponibilite : " + m.getStatutDispo());
+		System.out.println("Gardes : " + m.getGardes());
 		System.out.println("=============================================");
 	}
 }
