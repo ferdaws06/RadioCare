@@ -176,6 +176,7 @@ public class CompteRenduMedicalUI {
 		} else {
 			afficherCompteRenduMedical(compte);
 		}
+		
 
 
 }}
