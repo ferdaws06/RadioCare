@@ -8,16 +8,12 @@ public class CompteRenduMedical {
 	private LocalDate Date;
 	private String RefOrdonnanceTextuelle;
 	private String TranscriptionDiagnosticTextuel;
-	private CodeRes CodeResultat ;
-	
-	public enum CodeRes{         //liste des valeurs autorises//
-		normal,anomalie,urgent
-	}
-	
+	private String CodeResultat ;
+
 	public CompteRenduMedical() {};
 	
 	public CompteRenduMedical(int iD_CompteRendu, int iD_Rdv, LocalDate date, String refOrdonnanceTextuelle,
-			String transcriptionDiagnosticTextuel, CodeRes codeResultat) {
+			String transcriptionDiagnosticTextuel, String codeResultat) {
 		super();
 		ID_CompteRendu = iD_CompteRendu;
 		ID_Rdv = iD_Rdv;
@@ -68,11 +64,11 @@ public class CompteRenduMedical {
 		TranscriptionDiagnosticTextuel = transcriptionDiagnosticTextuel;
 	}
 
-	public CodeRes getCodeResultat() {
+	public String getCodeResultat() {
 		return CodeResultat;
 	}
 
-	public void setCodeResultat(CodeRes codeResultat) {
+	public void setCodeResultat(String codeResultat) {
 		CodeResultat = codeResultat;
 	}
 

@@ -16,6 +16,8 @@ import radiocare.entities.RendezVous;
 import radiocare.utils.LocalDateAdapter;
 
 public class RendezVousDAO {
+	
+
 	private static final String fichier = "rendezvous.json";
 	
 	private Gson gson = new GsonBuilder()
