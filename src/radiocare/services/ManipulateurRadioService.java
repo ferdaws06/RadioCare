@@ -50,10 +50,10 @@ public class ManipulateurRadioService {
 	}
 
 	public void modifier(ManipulateurRadio m) {
+		valider(m);
 		if (dao.findById(m.getID()) == null) {
 			throw new MetierException("identifiant introuvable");
 		}
-		valider(m);
 		dao.update(m);
 	}
 
@@ -95,11 +95,15 @@ public class ManipulateurRadioService {
 	//  salaire = (heures des actes realises + heures de garde) x tarif horaire
 	public double calculerSalaire(int id, String mois) {
 		ManipulateurRadio m = dao.findById(id);
+		  if (m == null) {
+	            throw new MetierException("manipulateur introuvable");
+	        }
 		double heures = 0;
 		ArrayList rdvs = new RendezVousDAO().findAll();
 		for (int i = 0; i < rdvs.size(); i++) {
 			RendezVous r = (RendezVous) rdvs.get(i);
-			if (r.getIdManip() == id && r.getStatus().equals("Realise") && r.getDate().toString().startsWith(mois)) {
+			if (r.getIdManip() == id && r.getStatus().equals("Realise") 
+					&& r.getDate().toString().startsWith(mois)) {
 				heures = heures + r.getDureeMinutes() / 60.0;
 			}
 		}

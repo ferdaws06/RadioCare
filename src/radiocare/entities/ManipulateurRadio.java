@@ -13,16 +13,18 @@ public class ManipulateurRadio extends Personnel{
 		
 	
 
-	public ManipulateurRadio(String habilitations, double tarifHoraire, String statutDispo, ArrayList gardes) {
-		super();
-		Habilitations = habilitations;
-		TarifHoraire = tarifHoraire;
-		StatutDispo = statutDispo;
-		this.gardes = gardes;
-	}
+	
 
 	public ManipulateurRadio() {};
 	
+	public ManipulateurRadio(String nom, String prenom, int id, int cin,
+            String habilitations, double tarifHoraire, String statutDispo) {
+		super(nom, prenom, id, cin); 
+		this.Habilitations = habilitations;
+		this.TarifHoraire = tarifHoraire;
+		this.StatutDispo = statutDispo;
+}
+
 	public String getHabilitations() {
 		return Habilitations;
 	}
